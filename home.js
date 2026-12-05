@@ -1,6 +1,15 @@
 load();
 function ensurePracticeData(){db.practice||={};db.practice.todayTask||={title:"撃墜するための動きをする",checks:["撃墜%に入ったら何で倒すか決める","始動を直接振るだけでなく相手を動かして通す","120%以降はライン・崖を意識する"]};db.practice.matchups||={};db.practice.dailyReviews||=[];db.practice.thoughts||=[];db.practice.taskHistory||=[];sync()}ensurePracticeData();
 const DEFAULT_MATCHUPS={"ネス":{focus:["PKファイヤが当たらない間合いを維持","自分から攻めすぎない","復帰阻止を狙う","80%辺りの下投げ→下強は回避しない"],ban:"未設定"},"Mr.ゲーム＆ウォッチ":{focus:["飛び少なめ・引きステ・垂直ジャンプ","30%辺りまで火力を稼いで即死を狙う","無理に攻めない","復帰阻止と下スマを警戒"],ban:"未設定"},"スネーク":{focus:["中距離を維持してDAを誘う","甘い手榴弾は投げ返す","C4位置を常に把握","焦らずラインを詰めて崖狩り"],ban:"未設定"},"ゼロスーツサムス":{focus:["飛び少なめ・ガード多め","掴みを振らせる","中央維持","フリップ狩りと崖狩り"],ban:"未設定"},"ピット":{focus:["飛び少なめ・歩き多用","無理に攻めずラインを詰める","即死を狙う","早期撃墜を通されない"],ban:"未設定"}};
+const STAGES=[
+{id:"fd",name:"終点",src:WIKI_IMG+encodeURIComponent("SSBU-Final Destination.jpg")},
+{id:"sbf",name:"小戦場",src:"https://cdn.mos.cms.futurecdn.net/7dtBbCZkRe8s3qL2pJyv8Z-1280-80.jpg"},
+{id:"bf",name:"戦場",src:WIKI_IMG+encodeURIComponent("SSBU-Battlefield.png")},
+{id:"ps2",name:"ポケモンスタジアム2",src:WIKI_IMG+encodeURIComponent("SSBU-Pokémon Stadium 2.png")},
+{id:"hb",name:"ホロウバスティオン",src:WIKI_IMG+encodeURIComponent("SSBU-Hollow Bastion.jpg")},
+{id:"sv",name:"すま村",src:WIKI_IMG+encodeURIComponent("SSBU-Smashville.png")},
+{id:"tc",name:"村と街",src:WIKI_IMG+encodeURIComponent("SSBU-Town and City.png")}
+];
 const STAGE_NAMES=["終点","小戦場","戦場","ポケモンスタジアム2","ホロウバスティオン","すま村","村と街","その他"],stageText=r=>Array.isArray(r.stages)&&r.stages.length?r.stages.join(" / "):(r.stage||"未記録"),opponentText=r=>Array.isArray(r.fighters)&&r.fighters.length?r.fighters.join(" / "):(r.fighter||"未記録");
 function matchupData(f){return {...(DEFAULT_MATCHUPS[f]||{focus:[],ban:"未設定"}),...(db.practice.matchups[f]||{})}}function saveMatchup(f,data){db.practice.matchups[f]=data;sync()}
 function activeSession(){db.practice.activeSession||=null;return db.practice.activeSession}function startSession(){if(!activeSession()){db.practice.activeSession={id:crypto.randomUUID(),date:today(),startedAt:new Date().toISOString()};sync()}return db.practice.activeSession}
